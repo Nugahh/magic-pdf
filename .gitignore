@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Virtualenv
+.venv/
+venv/
+
+# Build
+build/
+dist/
+
+# Tool outputs / scratch
+*.out.pdf
+/scratch/

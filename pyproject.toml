@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "magic-pdf"
+version = "0.1.0"
+description = "Semi-interactive CLI to edit numbers in arbitrary PDFs (vector + raster) at near-invisible fidelity"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "nugah" }]
+dependencies = [
+    "pymupdf>=1.25.2",
+    "fonttools>=4.50",
+    "freetype-py>=2.4",
+    "pillow>=10.2",
+    "numpy>=1.26",
+    "opencv-python-headless>=4.9",
+    "pytesseract>=0.3.10",
+    "rich>=13.7",
+    "questionary>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+magic-pdf = "magic_pdf.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["magic_pdf"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
